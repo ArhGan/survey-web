@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FFD93D" />
+<title>现烧烧腊 · 大型活动物料效果调查</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="index">
+  <div class="app">
+    <div class="header">
+      <div></div>
+      <div class="header-brand"><span class="brand-icon">🍖</span>现烧烧腊</div>
+      <div></div>
+    </div>
+
+    <h1 class="hero-title">
+      大型活动<br/>
+      物料效果 <span class="highlight">调查</span>
+    </h1>
+    <p class="hero-sub">请选择您的角色 · Let's quiz!</p>
+    <p class="intro-text">
+      本次调查从成本、安装、设计效果、顾客喜好、销售助力五个维度评估大型活动物料的效果。请选择对应的问卷类型，基于实际感受如实填写。
+    </p>
+
+    <div class="role-list">
+      <div class="role-card brand" onclick="go('brand.html')">
+        <div class="icon-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        </div>
+        <div class="info">
+          <div class="title">品牌方</div>
+          <div class="sub">Brand Owner · 7 题</div>
+        </div>
+        <span class="arrow">→</span>
+      </div>
+
+      <div class="role-card ops" onclick="go('ops.html')">
+        <div class="icon-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div class="info">
+          <div class="title">运营端</div>
+          <div class="sub">Operations Staff · 7 题</div>
+        </div>
+        <span class="arrow">→</span>
+      </div>
+
+      <div class="role-card customer" onclick="go('customer.html')">
+        <div class="icon-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="info">
+          <div class="title">顾客 / 消费者</div>
+          <div class="sub">Customer · 5 题</div>
+        </div>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+
+    <div style="flex:1"></div>
+    <p class="footer-note">您的反馈将帮助我们优化后续设计与协作流程</p>
+  </div>
+
+  <script>
+    function go(url) { window.location.href = url; }
+  </script>
+</body>
+</html>

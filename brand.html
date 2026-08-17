@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#2EC4E3" />
+<title>品牌方反馈 · 现烧烧腊</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="brand">
+  <div class="app">
+    <!-- Decorative doodles -->
+    <svg class="doodle doodle-sparkle-1" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M24 4v10M24 34v10M4 24h10M34 24h10M10 10l7 7M31 31l7 7M10 38l7-7M31 17l7-7"/></svg>
+    <svg class="doodle doodle-sparkle-2" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M20 4v8M20 28v8M4 20h8M28 20h8M11 11l5 5M24 24l5 5M11 29l5-5M24 16l5-5"/></svg>
+
+    <div class="header">
+      <button class="icon-btn" onclick="location.href='index.html'" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="header-brand"><span class="brand-icon">🍖</span>现烧烧腊</div>
+      <button class="icon-btn right" id="shareBtn" aria-label="分享">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 4 21"></polyline><line x1="21" y1="21" x2="14" y2="14"></line></svg>
+      </button>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-text" id="progressText">第 <span>1</span> 题 / 共 7 题</div>
+    </div>
+
+    <div style="margin: 20px auto 0; width: fit-content; position:relative; z-index:2;">
+      <span class="role-badge">品牌方</span>
+    </div>
+
+    <section class="card card-animate" id="card"></section>
+    <p class="helper-text" id="helperText">请选择一个选项</p>
+
+    <div class="footer">
+      <button class="cta" id="nextBtn" disabled>Next</button>
+    </div>
+
+    <div class="success" id="success" hidden>
+      <div class="success-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2>感谢您的反馈！</h2>
+      <p>品牌方的评价对我们非常重要，我们会认真分析每一项评分与建议，持续优化物料品质。</p>
+      <button class="cta" id="restartBtn">返回首页</button>
+    </div>
+  </div>
+
+  <script src="survey.js"></script>
+  <script>
+    initSurvey({
+      role: "brand",
+      title: "品牌方反馈",
+      totalSteps: 7,
+      shareUrl: window.location.href,
+      questions: [
+        { id: "b1", type: "options", question: "本月烧腊节等大型活动物料（线上+线下）的物料成本是否在合理范围？", helper: "请选择最符合您评价的选项",
+          options: ["成本远超预期，很不合理", "成本偏高，有点不合理", "成本基本合理", "成本控制得很好"] },
+        { id: "b2", type: "options", question: "线下物料（门头、吊旗、围挡、桌贴等）的安装与更换是否便捷、省时？", helper: "请选择最符合您评价的选项",
+          options: ["非常繁琐，耗时费力", "比较麻烦，不够便捷", "基本便捷", "非常便捷高效"] },
+        { id: "b3", type: "options", question: "物料是否重复使用或模块化复用？", helper: "请选择最符合您评价的选项",
+          options: ["一次性物料，完全不复用", "偶尔复用，不成体系", "有一定复用，模块化一般", "模块化复用做得很好"] },
+        { id: "b4", type: "options", question: "物料的视觉呈现是否符合品牌推广需求？", helper: "请选择最符合您评价的选项",
+          options: ["完全不符合品牌调性", "基本符合但缺少亮点", "符合品牌需求", "完美契合品牌调性"] },
+        { id: "b5", type: "options", question: "您认为顾客对物料内容的关注度和好感度如何？", helper: "请选择最符合您评价的选项",
+          options: ["关注度很低，没什么感觉", "有一定关注，但好感一般", "关注度和好感度都不错", "高度关注，好感度非常高"] },
+        { id: "b6", type: "options", question: "整体物料对本次活动销售与品牌传播的实际提升？", helper: "请选择最符合您评价的选项",
+          options: ["几乎没有提升效果", "提升不明显", "有较好的提升效果", "提升效果非常显著"] },
+        { id: "b7", type: "text", question: "补充建议 / 其他反馈", helper: "可选 — 欢迎填写您的宝贵建议", placeholder: "请在此填写补充建议或其他反馈…" }
+      ]
+    });
+  </script>
+</body>
+</html>

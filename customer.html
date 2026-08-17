@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FF6B81" />
+<title>顾客反馈 · 现烧烧腊</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="customer">
+  <div class="app">
+    <svg class="doodle doodle-sparkle-1" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M24 4v10M24 34v10M4 24h10M34 24h10M10 10l7 7M31 31l7 7M10 38l7-7M31 17l7-7"/></svg>
+    <svg class="doodle doodle-sparkle-2" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M20 4v8M20 28v8M4 20h8M28 20h8M11 11l5 5M24 24l5 5M11 29l5-5M24 16l5-5"/></svg>
+
+    <div class="header">
+      <button class="icon-btn" onclick="location.href='index.html'" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="header-brand"><span class="brand-icon">🍖</span>现烧烧腊</div>
+      <button class="icon-btn right" id="shareBtn" aria-label="分享">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 4 21"></polyline><line x1="21" y1="21" x2="14" y2="14"></line></svg>
+      </button>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-text" id="progressText">第 <span>1</span> 题 / 共 5 题</div>
+    </div>
+
+    <div style="margin: 20px auto 0; width: fit-content; position:relative; z-index:2;">
+      <span class="role-badge">顾客</span>
+    </div>
+
+    <section class="card card-animate" id="card"></section>
+    <p class="helper-text" id="helperText">请选择一个选项</p>
+
+    <div class="footer">
+      <button class="cta" id="nextBtn" disabled>Next</button>
+    </div>
+
+    <div class="success" id="success" hidden>
+      <div class="success-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2>感谢您的参与！</h2>
+      <p>您的反馈将帮助我们做得更好，期待再次为您服务 🧡</p>
+      <button class="cta" id="restartBtn">返回首页</button>
+    </div>
+  </div>
+
+  <script src="survey.js"></script>
+  <script>
+    initSurvey({
+      role: "customer",
+      title: "顾客反馈",
+      totalSteps: 5,
+      shareUrl: window.location.href,
+      questions: [
+        { id: "c1", type: "options", question: "您觉得这次活动的宣传物料/门店布置好看、有吸引力吗？", helper: "请选择最符合您感受的选项",
+          options: ["很不好看，没吸引力", "一般，中规中矩", "挺好看，有吸引力", "非常吸引人，印象深刻"] },
+        { id: "c2", type: "options", question: "您会被海报上的哪些内容吸引？", helper: "请选择最符合您感受的选项",
+          options: ["不太会被吸引", "偶尔会被吸引", "经常被吸引", "总是被深深吸引"] },
+        { id: "c3", type: "options", question: "看到物料后，您有多大兴趣进店尝试或下单？", helper: "请选择最符合您感受的选项",
+          options: ["完全没有兴趣", "兴趣一般", "比较有兴趣", "非常有兴趣，想立刻尝试"] },
+        { id: "c4", type: "options", question: "这些物料是否让您记住了现烧烧腊这个品牌/这次烧腊节活动？", helper: "请选择最符合您感受的选项",
+          options: ["没什么印象", "有点印象", "印象比较深", "印象非常深刻"] },
+        { id: "c5", type: "text", question: "补充建议 / 其他反馈", helper: "可选 — 您的建议对我们很重要", placeholder: "请在此填写您的建议或想法…" }
+      ]
+    });
+  </script>
+</body>
+</html>
